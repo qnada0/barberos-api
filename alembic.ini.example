@@ -1,0 +1,55 @@
+# Copie este arquivo para alembic.ini e preencha com as credenciais reais
+# NUNCA commite alembic.ini com a senha real
+
+[alembic]
+script_location = alembic
+
+# Obrigatório — sem essa linha, "python -m alembic ..." falha com
+# ModuleNotFoundError: No module named 'app' (já aconteceu mais de uma vez
+# na EC2). Garante que o diretório do projeto entra no sys.path.
+prepend_sys_path = .
+
+# Use o usuário SUPERUSUÁRIO (n8n), não o usuário restrito da aplicação
+# (barberos_api, usado no .env do runtime). O usuário da app não tem
+# permissão de DDL (ALTER TABLE etc.) por causa do RLS — é assim mesmo,
+# não é bug. Migrations precisam do n8n.
+sqlalchemy.url = postgresql://<USER>:<PASSWORD>@localhost:5432/barber
+
+# As seções abaixo são obrigatórias — alembic/env.py chama fileConfig()
+# (config de logging padrão do Python) e falha com "KeyError: 'formatters'"
+# se elas não existirem. Boilerplate padrão gerado por "alembic init",
+# sem segredo nenhum aqui — pode ficar como está.
+
+[loggers]
+keys = root,sqlalchemy,alembic
+
+[handlers]
+keys = console
+
+[formatters]
+keys = generic
+
+[logger_root]
+level = WARNING
+handlers = console
+qualname =
+
+[logger_sqlalchemy]
+level = WARNING
+handlers =
+qualname = sqlalchemy.engine
+
+[logger_alembic]
+level = INFO
+handlers =
+qualname = alembic
+
+[handler_console]
+class = StreamHandler
+args = (sys.stderr,)
+level = NOTSET
+formatter = generic
+
+[formatter_generic]
+format = %(levelname)-5.5s [%(name)s] %(message)s
+datefmt = %H:%M:%S

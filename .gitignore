@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+*.bak
+alembic.ini
+
+# segredos e backups
+.env.*
+!.env.example
+*.bak*
+
+# saídas de ferramentas
+Claude outputs/
