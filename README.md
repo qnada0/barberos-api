@@ -1,6 +1,6 @@
 # BarberOS API
 
-Backend of **BarberOS**, a multi-tenant SaaS for barbershop management (scheduling, clients, services, staff, dashboard and WhatsApp integration). Built and operated solo by Rafael Andrade ([Andrade Automações](https://github.com/qnada0)), Recife, Brazil. The API runs in production.
+Backend of **BarberOS**, a multi-tenant SaaS for barbershop management (scheduling, clients, services, staff, dashboard and WhatsApp integration). Built and operated solo by Rafael Andrade ([Andrade Automações](https://github.com/qnada0)), Recife, Brazil. The API runs in production, and the web app is live at [barbeross.com.br](https://www.barbeross.com.br/).
 
 > **Resumo (PT-BR):** API do BarberOS, SaaS multi-tenant para gestão de barbearias. FastAPI + PostgreSQL com Row Level Security para isolar cada barbearia (tenant), migrations com Alembic, deploy com Docker em AWS EC2 e integração com a WhatsApp Cloud API (webhook e envio de mensagens). Código publicado como portfólio.
 
